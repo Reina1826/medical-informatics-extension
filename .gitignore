@@ -1,0 +1,37 @@
+# Local configuration and credentials
+.env
+.env.*
+!**/.env.example
+
+# Dependencies and generated assets
+**/node_modules/
+**/dist/
+**/dist-ssr/
+**/.DS_Store
+*.log
+
+# Local Raccoon checkout is a separate, modified Git repository with data volumes.
+/raccoon/
+
+# Local test or patient image data must not enter the application repository.
+/api/*.jpg
+/api/*.jpeg
+/api/*.dcm
+/api/*.dcm.*
+/api/*.dicom
+/api/*.multipart
+/api/*.bak
+
+# Never commit real images, identity documents or runtime/study data.
+**/*.jpg
+**/*.jpeg
+**/*.dcm
+**/*.dicom
+**/*.multipart
+**/*.pem
+**/*.key
+**/*.p12
+**/*.sqlite*
+**/runtime.env
+**/__pycache__/
+**/node_modules/

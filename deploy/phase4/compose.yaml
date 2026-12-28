@@ -1,0 +1,29 @@
+# Layered over the main Compose file. All relative build paths resolve from
+# the repository root because compose.yaml is the first Compose file.
+services:
+  mongodb:
+    image: ${MONGODB_IMAGE:-jpeg-to-pacs-mongodb:local}
+    build:
+      context: ./deploy/phase4/mongodb
+      dockerfile: Dockerfile
+    environment:
+      MONGO_INITDB_DATABASE: ${MONGODB_NAME:-jpeg_to_pacs}
+      MONGO_APP_USERNAME: ${MONGO_APP_USERNAME:?set MONGO_APP_USERNAME in the private env file}
+      MONGO_APP_PASSWORD: ${MONGO_APP_PASSWORD:?set MONGO_APP_PASSWORD in the private env file}
+    volumes:
+      - mongo-config-data:/data/configdb
+
+  raccoon:
+    image: ${RACCOON_IMAGE:-jpeg-to-pacs-raccoon:local}
+    environment:
+      MONGODB_USER: ${MONGO_APP_USERNAME:?set MONGO_APP_USERNAME in the private env file}
+      MONGODB_PASSWORD: ${MONGO_APP_PASSWORD:?set MONGO_APP_PASSWORD in the private env file}
+
+  api:
+    image: ${API_IMAGE:-jpeg-to-pacs-api:local}
+
+  frontend:
+    image: ${FRONTEND_IMAGE:-jpeg-to-pacs-frontend:local}
+
+volumes:
+  mongo-config-data:

@@ -1,0 +1,14 @@
+{
+  "name": "jpeg-dicom-pacs-api",
+  "version": "0.1.0",
+  "private": true,
+  "description": "JPEG-to-DICOM upload API for Raccoon PACS",
+  "main": "api.cjs",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env api.cjs"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "type": "commonjs"
+}

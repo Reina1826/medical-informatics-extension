@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "upstream": {
+    "raccoon": "5bd8f08d42f56c33287ce9f4632548f36a03174b",
+    "bluelight": "dcabc2bba2908471aa8ab5c8a090c0d1e9ba6273"
+  },
+  "files": {
+    "Dockerfile": "de96eb6080a747d85e7db90a5cc6c008d05706a2c2d8c268b21e6f46384623a4",
+    "baseline.json": "e9fe264e76f67a20456eff60664b59717e2c7a05d615bafda43d35174cd8f3cb",
+    "entrypoint.sh": "cd058844b6a4b49463b7b4d031b3d96ab46dbfebdb8cae1c91b7f00046bfc124",
+    "inspect_image.py": "35c72afbf7552e71185fedc3b358972e9cac06f17ff5785c75bf6d733c582567",
+    "licenses/BlueLight.LICENSE": "1c96e187da42c49ecb0c7f13229bed206c511bd70dd0307056c0a5c8235abac5",
+    "licenses/Raccoon.LICENSE": "afac0e689e5be6f444539a572bd8221fb551422571363fa69cebe29aeeaff781",
+    "overlay/bluelight/css/series-pager.css": "592cb6e0cebf06dfef529388017d2d93e6b1495e9a0caf9a50e19a94406cef8f",
+    "overlay/bluelight/data/config.json.in": "4a65b71700c98784d78c2de0aa5194e5daac6685f5d0fed4866cefb2796dcd95",
+    "overlay/bluelight/scripts/series-pager.js": "e1bc604b9f1d31d01a570b255427f29134afba4d7b1b50eb55469d35badf4eb4",
+    "overlay/raccoon/routes.js": "bc3186d828ea63812205f421de626dcba77de1f6f0a0a58b762f2cf2b783a7c6",
+    "overlay/raccoon/server.js": "e90f43d696ea76fd2f54496dbfd3076ed686d25d7cbd300b0577abc14525610b",
+    "overlay/raccoon/utils/jwt-secrets.js": "4f2b4114a1a0e1c9fab4cbc858619d05cba412738bf3fe7af3412bb9842fef57",
+    "patches/bluelight.patch": "e99bc534afb8acbd1aa92c55c4b7292f6cbaf145ca13ce125f14e7b8754286a9",
+    "patches/raccoon.patch": "3177b9596cf2d2f83e69ce286416417a545ec218454af4efd88eff6dd9e0dbf0",
+    "pm2/package-lock.json": "1382002fe932e8b4ecc9eef8761dbd436f04dcb1a6467cc07d7af19f97883323",
+    "pm2/package.json": "56d49f50eef0a47e7f5dbe2ba796fdf6cc5c456883c06f975bdc0f80c08edd01",
+    "prepare_context.py": "5ffd667e47acb073f44b19e31ffc7b70be91702bd3a5c07ffdc0ec9533611049",
+    "python-constraints.txt": "5e62a19f09d9bb4390035894dd714bfdbbcf03dfc7d4089f0059574efa665ef1",
+    "render-viewer.cjs": "5577a3b887a85687d55c111b9e54515711530041371665fc4e819e1bb7bd6a86",
+    "runtime_root.py": "4bb9af636f7d6ab693d7e0a1619a62e506a9ea2f0786604c581a5da23d76e9c5",
+    "test-jwt.cjs": "c7d0e579fdd2dfa554890f251dcb2704f76a73f268bf66b55ced938b8af981aa",
+    "verify.py": "eec09974ff487c5c759ab2c4fb1802d5d591f2c016deb57d4230427a7adb38ca"
+  }
+}

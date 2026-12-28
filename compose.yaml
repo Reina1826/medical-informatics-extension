@@ -1,0 +1,134 @@
+services:
+  mongodb:
+    image: mongo:4.2@sha256:699d652ed67423d689258bad7b316cf005dfbb82b334118ec306f049042f3717
+    platform: linux/arm64/v8
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_ROOT_USERNAME:?set MONGO_ROOT_USERNAME in the private env file}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD:?set MONGO_ROOT_PASSWORD in the private env file}
+    volumes:
+      - mongo-data:/data/db
+    networks:
+      - medical-image
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - >-
+          mongo --quiet --host 127.0.0.1
+          --username "$$MONGO_INITDB_ROOT_USERNAME"
+          --password "$$MONGO_INITDB_ROOT_PASSWORD"
+          --authenticationDatabase admin
+          --eval 'quit(db.adminCommand({ping:1}).ok ? 0 : 2)'
+      interval: 5s
+      timeout: 5s
+      retries: 24
+      start_period: 10s
+
+  raccoon:
+    image: jpeg-to-pacs-raccoon:local
+    platform: linux/arm64
+    restart: unless-stopped
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    environment:
+      SERVER_HOST: 0.0.0.0
+      SERVER_PORT: 8081
+      SESSION_SECRET: ${SESSION_SECRET:?set SESSION_SECRET in the private env file}
+      JWT_SIGNING_SECRET: ${JWT_SIGNING_SECRET:?set JWT_SIGNING_SECRET in the private env file}
+      MONGODB_NAME: ${MONGODB_NAME:-jpeg_to_pacs}
+      MONGODB_HOSTS: '["mongodb"]'
+      MONGODB_PORTS: '[27017]'
+      MONGODB_USER: ${MONGO_ROOT_USERNAME:?set MONGO_ROOT_USERNAME in the private env file}
+      MONGODB_PASSWORD: ${MONGO_ROOT_PASSWORD:?set MONGO_ROOT_PASSWORD in the private env file}
+      MONGODB_SLAVEMODE: "false"
+      MONGODB_IS_SHARDING_MODE: "false"
+      DICOM_STORE_ROOTPATH: /dicomFiles
+      DICOMWEB_PROTOCOL: http
+      DICOMWEB_HOST: 127.0.0.1
+      DICOMWEB_PORT: ${RACCOON_PORT:-18083}
+      DICOMWEB_API: dicom-web
+      VIEWER_ORIGIN: http://127.0.0.1:${RACCOON_PORT:-18083}
+      FHIRSERVER_HOST: 127.0.0.1
+      FHIRSERVER_PORT: 8081
+      FHIRSERVER_HTTP: http
+      FHIRSERVER_APIPATH: api/fhir
+      FHIR_NEED_PARSE_PATIENT: "true"
+      USE_DCM2JPEG_PYTHONAPI: "false"
+    ports:
+      - "127.0.0.1:${RACCOON_PORT:-18083}:8081"
+    volumes:
+      - dicom-data:/dicomFiles
+    networks:
+      - medical-image
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - >-
+          require('http').get('http://127.0.0.1:8081/html/BL/bluelight/html/start.html',
+          r => process.exit(r.statusCode === 200 ? 0 : 1)).on('error', () => process.exit(1))
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 20s
+
+  api:
+    build:
+      context: ./api
+    restart: unless-stopped
+    depends_on:
+      raccoon:
+        condition: service_healthy
+    environment:
+      API_HOST: 0.0.0.0
+      API_PORT: 3000
+      RACCOON_DICOMWEB_URL: http://raccoon:8081/dicom-web
+      RACCOON_STUDY_QUERY_URL: http://raccoon:8081/api/dicom/qido/studies
+      BLUELIGHT_VIEWER_URL: http://127.0.0.1:${RACCOON_PORT:-18083}/html/BL/bluelight/html/start.html
+      IMG2DCM_PATH: img2dcm
+      DCMDUMP_PATH: dcmdump
+    networks:
+      - medical-image
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:3000/health').then((r) => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+
+  frontend:
+    build:
+      context: ./frontend
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${FRONTEND_PORT:-18082}:80"
+    networks:
+      - medical-image
+    healthcheck:
+      test:
+        - CMD
+        - wget
+        - -q
+        - --spider
+        - http://127.0.0.1/health
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+
+networks:
+  medical-image:
+    driver: bridge
+
+volumes:
+  mongo-data:
+  dicom-data:

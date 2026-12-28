@@ -1,0 +1,117 @@
+diff --git a/Dockerfile b/Dockerfile
+index 5e9a5774e047aa35de79ec34edf1493be31363c5..7f208d37ad4b048583be28580ab6dbefe720f17d 100644
+--- a/Dockerfile
++++ b/Dockerfile
+@@ -1,21 +1,27 @@
+ FROM node:14-bullseye-slim
++# Pin Debian Bullseye repositories to a historical snapshot
++# for reproducible builds of this legacy Raccoon environment.
++RUN sed -i 's|deb http://deb.debian.org/debian bullseye main|deb http://snapshot.debian.org/archive/debian/20230411T000000Z bullseye main|' /etc/apt/sources.list && \
++    sed -i 's|deb http://deb.debian.org/debian-security bullseye-security main|deb http://snapshot.debian.org/archive/debian-security/20230411T000000Z bullseye-security main|' /etc/apt/sources.list && \
++    sed -i 's|deb http://deb.debian.org/debian bullseye-updates main|deb http://snapshot.debian.org/archive/debian/20230411T000000Z bullseye-updates main|' /etc/apt/sources.list
+ # install gcc
+-RUN apt-get update -y
+-RUN apt-get install -qq -y --no-install-recommends \
+-gcc \
+-libc6-dev \
+-python \
+-python3-pip \
+-ffmpeg \
+-libsm6 \
+-libxext6 \
+-dcmtk \
+-cmake \
+-make \
+-swig \
+-netcat \
+-imagemagick \
+-wget
++RUN apt-get -o Acquire::Check-Valid-Until=false update -y && \
++    apt-get install -qq -y --no-install-recommends \
++    gcc \
++    g++ \
++    libc6-dev \
++    python \
++    python3-pip \
++    ffmpeg \
++    libsm6 \
++    libxext6 \
++    dcmtk \
++    cmake \
++    make \
++    swig \
++    netcat \
++    imagemagick \
++    wget
+ RUN pip3 install --upgrade pip
+ COPY requirements.txt /requirements.txt
+ RUN pip install --no-cache-dir -r requirements.txt
+@@ -34,6 +40,7 @@ WORKDIR /nodejs/raccoon/
+ COPY package*.json /nodejs/raccoon/
+ COPY . /nodejs/raccoon/
+ RUN npm set unsafe-perm true
++RUN npm install -g npm@8.19.4
+ RUN npm rebuild
+ RUN npm install pm2@latest -g
+ RUN npm install
+diff --git a/package-lock.json b/package-lock.json
+index 2e5c75fc96a8c5c1497cb8420ab917ba925cc06f..ca84565565acfa17b282a6740550e0e5f704a44c 100644
+--- a/package-lock.json
++++ b/package-lock.json
+@@ -14,6 +14,7 @@
+         "archiver": "^4.0.1",
+         "bcrypt": "^5.0.1",
+         "bindings": "^1.5.0",
++        "bluebird": "3.7.2",
+         "body-parser": "^1.18.3",
+         "busboy": "^0.2.14",
+         "commander": "^10.0.0",
+@@ -840,6 +841,12 @@
+         "safe-buffer": "~5.1.0"
+       }
+     },
++    "node_modules/bluebird": {
++      "version": "3.7.2",
++      "resolved": "https://registry.npmjs.org/bluebird/-/bluebird-3.7.2.tgz",
++      "integrity": "sha512-XpNj6GDQzdfW+r2Wnn7xiSAd7TM3jzkxGXBGTtWKuSXv1xUV+azxAm8jdWZN06QTQk+2N2XB9jRDkvbmQmcRtg==",
++      "license": "MIT"
++    },
+     "node_modules/body-parser": {
+       "version": "1.19.2",
+       "resolved": "https://registry.npmjs.org/body-parser/-/body-parser-1.19.2.tgz",
+@@ -7288,6 +7295,11 @@
+         }
+       }
+     },
++    "bluebird": {
++      "version": "3.7.2",
++      "resolved": "https://registry.npmjs.org/bluebird/-/bluebird-3.7.2.tgz",
++      "integrity": "sha512-XpNj6GDQzdfW+r2Wnn7xiSAd7TM3jzkxGXBGTtWKuSXv1xUV+azxAm8jdWZN06QTQk+2N2XB9jRDkvbmQmcRtg=="
++    },
+     "body-parser": {
+       "version": "1.19.2",
+       "resolved": "https://registry.npmjs.org/body-parser/-/body-parser-1.19.2.tgz",
+diff --git a/package.json b/package.json
+index d35bacc8ad941d12d5e7673a460be3d4da365124..78e12a53f8a257df4cd6178741ddae5c8e6859f9 100644
+--- a/package.json
++++ b/package.json
+@@ -67,6 +67,7 @@
+     "archiver": "^4.0.1",
+     "bcrypt": "^5.0.1",
+     "bindings": "^1.5.0",
++    "bluebird": "3.7.2",
+     "body-parser": "^1.18.3",
+     "busboy": "^0.2.14",
+     "commander": "^10.0.0",
+diff --git a/requirements.txt b/requirements.txt
+index fb005e189d2660e7c81459cb15ec9bbdca1c6086..e102885e77624210d46e483046bcaf231a21199e 100644
+--- a/requirements.txt
++++ b/requirements.txt
+@@ -5,4 +5,4 @@ Flask==2.0.2
+ matplotlib==3.5.1
+ highdicom==0.14.0
+ numpy>=1.21
+-python-gdcm
+\ No newline at end of file
++# python-gdcm  # Disabled for ARM64 course build; only required for DICOM-to-JPEG conversion
+\ No newline at end of file

@@ -1,0 +1,12 @@
+.git
+.env
+.env.*
+node_modules/
+test.jpg
+*.dcm
+*.dicom
+*.jpg
+*.jpeg
+*.dcm.*
+*.multipart
+*.bak

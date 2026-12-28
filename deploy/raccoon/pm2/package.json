@@ -1,0 +1,6 @@
+{
+  "private": true,
+  "dependencies": {
+    "pm2": "5.4.3"
+  }
+}

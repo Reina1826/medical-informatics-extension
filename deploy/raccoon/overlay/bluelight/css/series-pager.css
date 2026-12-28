@@ -1,0 +1,28 @@
+#series-pager:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  position: fixed;
+  z-index: 30;
+  bottom: max(10px, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 3px 6px;
+  border: 1px solid #66747f;
+  border-radius: 8px;
+  background: #15212c;
+  color: white;
+  font: 16px system-ui, sans-serif;
+  white-space: nowrap;
+}
+#series-pager button {
+  min-height: 44px;
+  padding: 0 12px;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+#series-pager button:disabled { color: #95a1aa; cursor: default; }
+#series-pager output { font-variant-numeric: tabular-nums; }

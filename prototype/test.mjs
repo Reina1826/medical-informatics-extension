@@ -1,0 +1,11 @@
+import assert from "node:assert/strict";
+import {initial,reduce,ready} from "./model.mjs";
+let s=initial();assert.equal(ready(s),false);assert.equal(reduce(s,{type:"submit"}).submitted,false);
+s=reduce(s,{type:"scan",valid:false});s=reduce(s,{type:"confirm"});assert.equal(s.confirmed,false);
+s=reduce(s,{type:"scan",valid:true});assert.equal(ready(s),false);
+s=reduce(s,{type:"confirm"});s=reduce(s,{type:"exam",value:"exam-a"});
+s=reduce(s,{type:"series",value:"front"});assert.equal(ready(s),true);
+s=reduce(s,{type:"exam",value:"exam-b"});assert.equal(s.series,"");assert.equal(ready(s),false);
+s=reduce(s,{type:"series",value:"side"});s=reduce(s,{type:"submit"});assert.equal(s.submitted,true);assert.equal(ready(s),false);
+s=reduce(s,{type:"scan",valid:false});assert.equal(s.exam,"");assert.equal(s.series,"");assert.equal(ready(s),false);
+console.log("PASS: simulated patient confirmation, incomplete scan block, examination switch, series selection, submit guard, reset");

@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>臨床操作改善原型</title>
+<style>
+:root{font-family:system-ui,sans-serif;color:#111;background:#f6f6f6}body{margin:0}header{background:#181818;color:#fff;padding:16px 22px}main{max-width:740px;margin:auto;padding:20px}h1{font-size:22px;margin:0}h2{font-size:17px;margin:0 0 12px}section{border:1px solid #b7b7b7;padding:16px;margin:12px 0;background:white}button,select{font:inherit;padding:10px;border:1px solid #444;border-radius:0;background:#fff;color:#111}button{cursor:pointer}button.primary{background:#222;color:white}button:disabled,select:disabled{opacity:.45;cursor:not-allowed}label{display:block;margin:10px 0 5px}select{width:100%}p{line-height:1.5}#status{background:#ececec;border-left:4px solid #777;padding:10px}button:focus-visible,select:focus-visible{outline:3px solid #657491;outline-offset:2px}#patient{white-space:pre-line}
+</style>
+<header><h1>臨床影像採集與補傳｜改善原型</h1></header><main>
+<p id="notice"><b>教育用途：合成示範。</b> 掃描是模擬 OCR 回傳，不拍照、不讀卡、不連線、不寫入 PACS。</p>
+<section><h2>1　病人核對</h2><button id="scan" class="primary">模擬掃描測試卡</button> <button id="blur">模擬辨識不完整</button>
+<p id="patient">未選擇病人</p><button id="confirm" disabled>確認測試病人</button></section>
+<section><h2>2　檢查與拍攝部位</h2><label for="exam">選擇檢查</label><select id="exam" disabled><option value="">請選擇</option><option value="exam-a">2026/12/24 示範檢查 A</option><option value="exam-b">2026/12/24 示範檢查 B</option></select>
+<label for="series">選擇影像組別</label><select id="series" disabled><option value="">請選擇</option><option value="front">正面</option><option value="side">側面</option></select>
+<p>Study / Series UID 由後端依已確認的選擇管理，使用者不需直接填寫。</p><button id="submit" class="primary" disabled>模擬補傳確認</button> <button id="reset">清除</button>
+<p id="status" role="status" aria-live="polite">請先核對測試病人。</p></section>
+</main><script type="module" src="./app.mjs"></script></html>

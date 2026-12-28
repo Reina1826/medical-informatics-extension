@@ -1,0 +1,84 @@
+[
+  {
+    "project": "Raccoon",
+    "path": "Dockerfile",
+    "upstream_sha256": "f2bd962959238d85ec402defb5b9e2f74cef75b9486fc9560f0aa460d742768a",
+    "local_sha256": "519f0b172c9262c57aad52c4d139898a0dd675b8739a084576158ca774247609",
+    "added": 23,
+    "removed": 16
+  },
+  {
+    "project": "Raccoon",
+    "path": "package.json",
+    "upstream_sha256": "b48b8981cd42bc827a9ae2a70e38eed69a7533007624b7ccd829903b3ecd21d8",
+    "local_sha256": "b0a4122c0ce6a298682e3403457da0e84f77636dd4ee426ec5ca9bed43d1f1e4",
+    "added": 1,
+    "removed": 0
+  },
+  {
+    "project": "Raccoon",
+    "path": "package-lock.json",
+    "upstream_sha256": "fef8cb27374140b84362d8817070d62669bf21187c790a91224a60654a53a02d",
+    "local_sha256": "b018bfcea9b282e2e1095a8b11d925c657069b25fc36d686d59b824ee69eec43",
+    "added": 12,
+    "removed": 0
+  },
+  {
+    "project": "Raccoon",
+    "path": "requirements.txt",
+    "upstream_sha256": "9288151747f499a488c08d9c46fe285c5467dd42d0d1e65d0cc3e3675be59b83",
+    "local_sha256": "d6b007b6e4605bedef7225f74a7135395614b31d21d20a962231f70ff8828e80",
+    "added": 1,
+    "removed": 1
+  },
+  {
+    "project": "Raccoon",
+    "path": "server.js",
+    "upstream_sha256": "4708c4bbacb4a36e86f52c439ca3c1c3ea8aaf03771f09759e9a31310f351c36",
+    "local_sha256": "5030a97dd6b6c969165846b25ebc780685246138ec0373174e4d76a0808648f6",
+    "added": 158,
+    "removed": 126,
+    "portable_sha256": "e90f43d696ea76fd2f54496dbfd3076ed686d25d7cbd300b0577abc14525610b"
+  },
+  {
+    "project": "BlueLight",
+    "path": "bluelight/data/config.json",
+    "upstream_sha256": "8dbe0935890e22ad288456c527f6715c32381483b0e0d8909396e5b6b36a6894",
+    "local_sha256": "7cde89857f8025aceb91b8d549c9f9e967e4b07edd60b95893e0b0c53eeea478",
+    "added": 10,
+    "removed": 10,
+    "template_sha256": "4a65b71700c98784d78c2de0aa5194e5daac6685f5d0fed4866cefb2796dcd95"
+  },
+  {
+    "project": "BlueLight",
+    "path": "bluelight/html/start.html",
+    "upstream_sha256": "724a07d2c56120dad93c45269b8a067d33b7e17c9715604a7f5a566ac9b817e1",
+    "local_sha256": "ee1eded1bffe3eed5337ca329237f0440a8c000aea5f57a9e6ab4cbd10af8fd7",
+    "added": 9,
+    "removed": 1
+  },
+  {
+    "project": "BlueLight",
+    "path": "bluelight/scripts/readsome.js",
+    "upstream_sha256": "438a1227be4497a7c6cf3e92be24ba6aaf555857bc7c9bc6575fc41f53cb665b",
+    "local_sha256": "8810e47307507b4784178b2534073000ecdfa0bfc8529066eeddab59c05d7d12",
+    "added": 1,
+    "removed": 0
+  },
+  {
+    "project": "BlueLight",
+    "path": "bluelight/scripts/series-pager.js",
+    "upstream_sha256": null,
+    "local_sha256": "e1bc604b9f1d31d01a570b255427f29134afba4d7b1b50eb55469d35badf4eb4",
+    "added": 60,
+    "removed": 0
+  },
+  {
+    "project": "BlueLight",
+    "path": "bluelight/css/series-pager.css",
+    "upstream_sha256": null,
+    "local_sha256": "592cb6e0cebf06dfef529388017d2d93e6b1495e9a0caf9a50e19a94406cef8f",
+    "added": 28,
+    "removed": 0
+  }
+]

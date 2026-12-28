@@ -1,0 +1,40 @@
+diff --git a/bluelight/html/start.html b/bluelight/html/start.html
+index 1cc77348945047d92f70c55643501d144c520f07..a321842872b2a35aefed44427d9cc872b7f800e5 100644
+--- a/bluelight/html/start.html
++++ b/bluelight/html/start.html
+@@ -47,6 +47,9 @@
+   <script src="../scripts/play_video.js"></script>
+   <script src="../scripts/html.js"></script>
+
++  <script defer src="../scripts/series-pager.js"></script>
++  <link rel="stylesheet" href="../css/series-pager.css">
++
+   <script type="module">
+     import { decodeImageFrame1 } from "../scripts/external/cornerstone/decode/decodeImageFrame.js";
+     decodeImageFrame = decodeImageFrame1;
+@@ -272,6 +275,11 @@
+     </label>
+     <div id="magnifierDiv" style="z-index:40;position: absolute;pointer-events: none;"><canvas id="magnifierCanvas"></canvas></div>
+     <div id="origindicomImage" style="margin: auto;display: none;"></div>
++  <nav id="series-pager" aria-label="系列影像切換" hidden>
++    <button type="button" id="previous-instance" aria-keyshortcuts="ArrowUp ArrowLeft" title="上一張（↑ 或 ←）" disabled>上一張</button>
++    <output id="instance-position" aria-label="目前張數"></output>
++    <button type="button" id="next-instance" aria-keyshortcuts="ArrowDown ArrowRight" title="下一張（↓ 或 →）" disabled>下一張</button>
++  </nav>
+ </body>
+
+-</html>
+\ No newline at end of file
++</html>
+diff --git a/bluelight/scripts/readsome.js b/bluelight/scripts/readsome.js
+index 8c7c17862dbe729383e1efe460050bfddd23c02c..d301c614f3db7bbc83a74af1904364f33a96c623 100644
+--- a/bluelight/scripts/readsome.js
++++ b/bluelight/scripts/readsome.js
+@@ -544,5 +544,6 @@ function loadUID(study, series, sop, instance, imageId, patientId) {
+       }
+     }
+   }
++  if (window.refreshSeriesPager) window.refreshSeriesPager();
+   return Hierarchy;
+ }
+\ No newline at end of file
